@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>SafeMeds — مساعدك الصحي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192b2a;
+      --muted: #788784;
+      --green: #16836d;
+      --green-dark: #106b59;
+      --mint: #e8f4ef;
+      --line: #e9eeeb;
+      --paper: #fff;
+      --bg: #f6f8f7;
+      font-family: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg); }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; max-width: 1600px; margin: auto; }
+    aside { padding: 28px 20px; background: var(--paper); border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 5px 30px; }
+    .brand-mark { width: 43px; height: 43px; border-radius: 15px; color: white; background: var(--green); display: grid; place-items: center; box-shadow: 0 7px 18px #16836d30; }
+    .brand-mark svg { width: 23px; }
+    .brand-name { font-family: "DM Sans", sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+    .brand-caption { color: var(--muted); font-size: 11px; margin-top: 1px; }
+    .new-chat { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 12px; border: 1px solid #cfe7dd; border-radius: 13px; color: var(--green-dark); background: #f5faf7; font-weight: 600; transition: .2s; }
+    .new-chat:hover { background: var(--mint); }
+    .sidebar-label { margin: 30px 4px 12px; color: #99a5a1; font-size: 11px; font-weight: 600; letter-spacing: .4px; }
+    .topic { display: flex; align-items: center; gap: 11px; width: 100%; text-align: right; padding: 11px 9px; border: 0; border-radius: 11px; color: #52615e; background: transparent; font-size: 13px; transition: .2s; }
+    .topic:hover { color: var(--green-dark); background: #f4f8f6; }
+    .topic-icon { width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center; color: #568c7e; background: #eff6f2; font-size: 15px; }
+    .side-note { margin-top: auto; padding: 15px; border: 1px solid #e8efeb; border-radius: 14px; background: #f9fbfa; }
+    .side-note-title { display: flex; align-items: center; gap: 7px; color: #3b6257; font-size: 12px; font-weight: 600; }
+    .side-note p { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    main { min-width: 0; display: flex; flex-direction: column; }
+    header { height: 76px; padding: 0 38px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: #ffffffc7; }
+    .header-title { font-size: 14px; font-weight: 600; }
+    .header-subtitle { margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .connection { display: flex; align-items: center; gap: 8px; padding: 7px 11px; color: #628078; background: #f0f7f3; border: 1px solid #e1eee7; border-radius: 20px; font: 11px "DM Sans", sans-serif; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #d3a756; }
+    .connection.online .dot { background: #3da47f; box-shadow: 0 0 0 3px #3da47f1c; }
+    .connection.offline .dot { background: #d47d69; }
+    .chat-shell { flex: 1; width: min(840px, 100%); margin: 0 auto; padding: 32px 32px 22px; display: flex; flex-direction: column; min-height: calc(100vh - 76px); }
+    .messages { flex: 1; overflow-y: auto; padding: 14px 5px 28px; scroll-behavior: smooth; }
+    .welcome { max-width: 570px; margin: 8vh auto 50px; text-align: center; animation: appear .5s ease both; }
+    .welcome-icon { width: 61px; height: 61px; display: grid; place-items: center; margin: 0 auto 17px; border-radius: 21px; color: var(--green); background: var(--mint); }
+    .welcome-icon svg { width: 32px; }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); font-weight: 600; letter-spacing: -.5px; }
+    .welcome p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 27px 0 0; text-align: right; }
+    .suggestion { padding: 13px 15px; border: 1px solid #e5ece8; border-radius: 13px; color: #52615e; background: white; font-size: 12px; line-height: 1.6; transition: .2s; }
+    .suggestion:hover { border-color: #b7d8cb; color: var(--green-dark); transform: translateY(-1px); }
+    .message { display: flex; gap: 11px; margin: 21px 0; animation: appear .25s ease both; }
+    .message.user { flex-direction: row-reverse; }
+    .avatar { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 11px; color: var(--green); background: var(--mint); font-size: 14px; }
+    .user .avatar { color: #66716f; background: #e9edeb; }
+    .bubble-wrap { max-width: min(78%, 610px); }
+    .bubble { padding: 12px 15px; border: 1px solid #e9eeeb; border-radius: 15px 4px 15px 15px; background: white; color: #354441; font-size: 13px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .user .bubble { border-color: #e2eee8; border-radius: 4px 15px 15px 15px; color: #244b40; background: #edf6f1; }
+    .message-meta { margin: 5px 3px 0; color: #a0aaa7; font-size: 10px; }
+    .sources { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .source { padding: 4px 8px; border-radius: 8px; color: #628078; background: #f0f6f2; font-size: 10px; }
+    .typing { display: flex; gap: 4px; padding: 17px; }
+    .typing span { width: 6px; height: 6px; border-radius: 50%; background: #73a697; animation: pulse 1.1s infinite ease-in-out; }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    .composer { padding: 12px; border: 1px solid #e3ebe6; border-radius: 17px; background: white; box-shadow: 0 8px 30px #1c46320a; }
+    .composer textarea { display: block; width: 100%; min-height: 48px; max-height: 140px; resize: none; padding: 10px 9px 5px; outline: 0; border: 0; color: var(--ink); background: transparent; font-size: 13px; line-height: 1.7; }
+    .composer textarea::placeholder { color: #a1aaa7; }
+    .composer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 3px 3px 0; }
+    .hint { color: #a0aaa7; font-size: 10px; }
+    .send { width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 12px; color: white; background: var(--green); transition: .2s; }
+    .send:hover:not(:disabled) { background: var(--green-dark); transform: translateY(-1px); }
+    .send:disabled { cursor: not-allowed; opacity: .48; }
+    .send svg { width: 17px; }
+    .disclaimer { margin: 10px 0 0; color: #9aa5a1; text-align: center; font-size: 10px; line-height: 1.7; }
+    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+    @media (max-width: 760px) {
+      .app { display: block; }
+      aside { display: none; }
+      header { height: 65px; padding: 0 18px; }
+      .chat-shell { min-height: calc(100dvh - 65px); padding: 19px 15px 14px; }
+      .welcome { margin: 7vh auto 35px; }
+      .suggestions { gap: 8px; }
+      .suggestion { padding: 11px 12px; }
+      .bubble-wrap { max-width: 86%; }
+      .hint { font-size: 9px; }
+    }
+    @media (max-width: 390px) { .suggestions { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>
+        </div>
+        <div><div class="brand-name">SafeMeds</div><div class="brand-caption">مساعدك الصحي الذكي</div></div>
+      </div>
+      <button class="new-chat" id="newChat"><span aria-hidden="true">＋</span> محادثة جديدة</button>
+      <div class="sidebar-label">اسأل عن</div>
+      <button class="topic" data-prompt="هل أقدر آخد مسكن بعد التكميم؟"><span class="topic-icon">✳</span>الأدوية بعد التكميم</button>
+      <button class="topic" data-prompt="إيه الأدوية المسجلة لعلاج الحموضة؟"><span class="topic-icon">◉</span>استخدامات الأدوية</button>
+      <button class="topic" data-prompt="عايز أضيف دواء جديد لقاعدة البيانات"><span class="topic-icon">＋</span>إضافة دواء</button>
+      <div class="side-note">
+        <div class="side-note-title"><span>♡</span> صحتك تهمنا</div>
+        <p>المعلومات للتوعية فقط، ومش بديل عن استشارة الطبيب أو الصيدلي.</p>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div><div class="header-title">مساعد SafeMeds</div><div class="header-subtitle">اسأل عن الأدوية واستخداماتها</div></div>
+        <div class="connection" id="connection"><span class="dot"></span><span id="connectionText">جاري الاتصال</span></div>
+      </header>
+      <section class="chat-shell" aria-label="محادثة SafeMeds">
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.25s-7.5-4.34-7.5-10.1a4.1 4.1 0 0 1 7.5-2.27 4.1 4.1 0 0 1 7.5 2.27c0 5.76-7.5 10.1-7.5 10.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8.5v5m-2.5-2.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h1>أهلاً بيك في SafeMeds</h1>
+            <p>أنا هنا أساعدك تلاقي معلومات أوضح عن الأدوية.<br>تحب تعرف إيه النهارده؟</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="هل ينفع آخد إيبوبروفين بعد التكميم؟">هل ينفع آخد مسكن بعد التكميم؟</button>
+              <button class="suggestion" data-prompt="عايز أعرف معلومات عن أوميبرازول">معلومات عن دواء أوميبرازول</button>
+              <button class="suggestion" data-prompt="إيه الأدوية المناسبة للحموضة؟">أدوية مناسبة للحموضة</button>
+              <button class="suggestion" data-prompt="عايز أضيف دواء جديد">إضافة دواء جديد</button>
+            </div>
+          </div>
+        </div>
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="اكتب سؤالك هنا..." aria-label="اكتب سؤالك" required></textarea>
+          <div class="composer-bottom">
+            <span class="hint">Enter للإرسال · Shift + Enter لسطر جديد</span>
+            <button class="send" id="sendButton" type="submit" aria-label="إرسال الرسالة" disabled>
+              <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 14-7-5.5 14-2.5-6.5L5 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m11 12 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="disclaimer">SafeMeds لا يغني عن استشارة الطبيب. لا تغيّر جرعتك أو توقف دواءً بدون الرجوع لمختص.</p>
+      </section>
+    </main>
+  </div>
+  <script>
+    const messages = document.getElementById("messages");
+    const welcome = document.getElementById("welcome");
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+    const connection = document.getElementById("connection");
+    const connectionText = document.getElementById("connectionText");
+    const userIdKey = "safemeds-user-id";
+    let userId = localStorage.getItem(userIdKey);
+    if (!userId) {
+      userId = crypto.randomUUID();
+      localStorage.setItem(userIdKey, userId);
+    }
+    let socket;
+    let pending = false;
+    let typingIndicator;
+
+    function connect() {
+      const scheme = location.protocol === "https:" ? "wss:" : "ws:";
+      socket = new WebSocket(`${scheme}//${location.host}/ws`);
+      socket.addEventListener("open", () => setConnection("online", "متصل"));
+      socket.addEventListener("close", () => {
+        setConnection("offline", "غير متصل");
+        window.setTimeout(connect, 2500);
+      });
+      socket.addEventListener("error", () => setConnection("offline", "مشكلة في الاتصال"));
+      socket.addEventListener("message", event => {
+        let payload;
+        try { payload = JSON.parse(event.data); }
+        catch { showError("وصل رد غير مفهوم من الخادم."); return; }
+        removeTyping();
+        pending = false;
+        sendButton.disabled = !input.value.trim();
+        if (payload.type === "error") showError(payload.message || "حصلت مشكلة، جرّب تاني.");
+        else if (payload.type === "answer") addMessage("assistant", payload.answer, payload.citations);
+      });
+    }
+
+    function setConnection(state, text) {
+      connection.className = `connection ${state}`;
+      connectionText.textContent = text;
+    }
+
+    function addMessage(role, text, citations = []) {
+      welcome.hidden = true;
+      const row = document.createElement("article");
+      row.className = `message ${role === "user" ? "user" : "assistant"}`;
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = role === "user" ? "أنت" : "✳";
+      const wrap = document.createElement("div");
+      wrap.className = "bubble-wrap";
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      if (citations.length) {
+        const sources = document.createElement("div");
+        sources.className = "sources";
+        citations.forEach(citation => {
+          const item = document.createElement("span");
+          item.className = "source";
+          item.textContent = citation;
+          sources.appendChild(item);
+        });
+        wrap.appendChild(sources);
+      }
+      row.append(avatar, wrap);
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function showError(text) { addMessage("assistant", text); }
+
+    function showTyping() {
+      typingIndicator = document.createElement("div");
+      typingIndicator.className = "message assistant";
+      typingIndicator.innerHTML = '<div class="avatar">✳</div><div class="bubble-wrap"><div class="bubble typing"><span></span><span></span><span></span></div></div>';
+      messages.appendChild(typingIndicator);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function removeTyping() {
+      typingIndicator?.remove();
+      typingIndicator = null;
+    }
+
+    function sendMessage(text) {
+      const value = text.trim();
+      if (!value || pending) return;
+      if (!socket || socket.readyState !== WebSocket.OPEN) {
+        showError("الاتصال مش جاهز دلوقتي. استنى لحظة وجرب تاني.");
+        return;
+      }
+      addMessage("user", value);
+      input.value = "";
+      input.style.height = "auto";
+      sendButton.disabled = true;
+      pending = true;
+      showTyping();
+      socket.send(JSON.stringify({ userId, message: value }));
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      sendMessage(input.value);
+    });
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 140)}px`;
+      sendButton.disabled = !input.value.trim() || pending;
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    document.querySelectorAll("[data-prompt]").forEach(button => button.addEventListener("click", () => {
+      input.value = button.dataset.prompt;
+      input.dispatchEvent(new Event("input"));
+      form.requestSubmit();
+    }));
+    document.getElementById("newChat").addEventListener("click", () => {
+      messages.replaceChildren(welcome);
+      welcome.hidden = false;
+      localStorage.removeItem(userIdKey);
+      userId = crypto.randomUUID();
+      localStorage.setItem(userIdKey, userId);
+      input.focus();
+    });
+
+    connect();
+  </script>
+</body>
+</html>

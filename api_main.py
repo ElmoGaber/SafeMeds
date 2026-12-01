@@ -46,7 +46,11 @@ def chat(request: ChatRequest):
     history.append(ChatHistoryItem(role="user", message=request.query))
 
     # Call Gemini wrapper + database search
-    answer = gemini_chat_wrapper(request.query, history=[h.dict() for h in history])
+    answer = gemini_chat_wrapper(
+        request.query,
+        history=[h.dict() for h in history],
+        user_id=request.user_id,
+    )
 
     # Placeholder for sources (can extend if backend provides citations)
     citations = ["[SafeMeds DB]"]
